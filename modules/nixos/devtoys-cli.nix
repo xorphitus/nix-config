@@ -4,11 +4,11 @@
 
 pkgs.stdenv.mkDerivation rec {
   pname = "devtoys-cli";
-  version = "2.0.8.0";
+  version = "2.0.9.0";
 
   src = pkgs.fetchzip {
     url = "https://github.com/DevToys-app/DevToys/releases/download/v${version}/devtoys.cli_linux_x64_portable.zip";
-    sha256 = "03z7b5gx65d6rkc9cj8fgmwsmqq8l56yzwnd6mrll306h46k8qmg";
+    hash = "sha256-MO8QWFHkcvDgGt16W/DzIIGQEgWzSf0bU1nVL18xRWo=";
     stripRoot = false;
   };
 

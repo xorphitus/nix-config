@@ -5,10 +5,10 @@
 }:
 let
   pname = "handy";
-  version = "0.9.7";
+  version = "0.10.0";
   src = fetchurl {
     url = "https://github.com/cjpais/Handy/releases/download/v${version}/Handy_${version}_amd64.AppImage";
-    hash = "sha256-4GJRILWlwdReHlNrnSD1Ig51WOUMcB5y4BT5nJSONjo=";
+    hash = "sha256-IGYcFrC54bfcUCC+Rj8rF/ZUv+rwuh1wMrxLd7Jo7Gw=";
   };
   extraPkgs =
     pkgs: with pkgs; [
