@@ -1149,6 +1149,16 @@ does not support PulseAudio's pacat/paplay"
   (setq interprogram-cut-function 'wl-copy)
   (setq interprogram-paste-function 'wl-paste))
 
+(defun my-native-compile-ddskk ()
+  "Synchronously native-compile ddskk so the JIT won't do it interactively."
+  (when-let* (((native-comp-available-p))
+              (desc (cadr (assq 'ddskk package-alist))))
+    (dolist (file (directory-files (package-desc-dir desc) t "\\.el\\'"))
+      (unless (string-match-p "-\\(autoloads\\|pkg\\)\\.el\\'" file)
+        (condition-case err
+            (native-compile file)
+          (error (message "native-compile failed: %s: %S" file err)))))))
+
 (defun my-install ()
   "Install all required Emacs resources."
   (interactive)

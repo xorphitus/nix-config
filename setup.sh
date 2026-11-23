@@ -48,7 +48,8 @@ emacs --batch \
     --eval "(fset 'yes-or-no-p #'always)" \
     --eval "(fset 'y-or-n-p #'always)" \
     -l ~/.emacs.d/init.el \
-    --eval "(my-install)"
+    --eval "(my-install)" \
+    --eval "(my-native-compile-ddskk)"
 
 echo "Installing mise tools..."
 mise install
