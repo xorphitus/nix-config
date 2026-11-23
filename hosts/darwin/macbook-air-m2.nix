@@ -69,6 +69,7 @@
   # Fonts
   fonts.packages = [
     pkgs.hackgen-nf-font
+    pkgs.udev-gothic-nf
   ];
 
   # https://nix-darwin.github.io/nix-darwin/manual/

@@ -283,6 +283,7 @@ in
   # Fonts
   fonts.packages = [
     pkgs.hackgen-nf-font
+    pkgs.udev-gothic-nf
     pkgs.noto-fonts-cjk-sans
     pkgs.noto-fonts-cjk-serif
     pkgs.noto-fonts-color-emoji

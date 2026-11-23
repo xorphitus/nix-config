@@ -615,7 +615,8 @@ Call this on `flyspell-incorrect-hook'."
     (let* ((fonts (font-family-list))
            (available (-find
                        (lambda (f) (when (-contains? fonts f) f))
-                       '("HackGen Console NF"
+                       '("UDEV Gothic NF"
+                         "HackGen Console NF"
                          "ricty discord nerd font"
                          "Ricty Discord Nerd Font"
                          "ricty discord"
@@ -626,8 +627,8 @@ Call this on `flyspell-incorrect-hook'."
                          "Ricty"
                          "cica"
                          "CICA")))
-           (size "12.5"))
-      (format "%s-%s" "HackGen Console NF" size))
+           (size "12"))
+      (format "%s-%s" "UDEV Gothic NF" size))
     "Font. It's detected automaticaly by default.")
 
   :config
