@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, inputs, username, ... }:
+{ config, lib, pkgs, inputs, username, ... }:
 
 let
   pkgsUnstable = import inputs.nixpkgs-unstable {
@@ -349,6 +349,16 @@ in
     withUWSM = true;
     xwayland.enable = true;
   };
+
+  # switch-to-configuration stops changed user units; stopping these uwsm
+  # units ends the whole graphical session via wayland-session-shutdown.target
+  systemd.user.services = lib.genAttrs [
+    "wayland-session-bindpid@"
+    "wayland-wm@"
+    "wayland-wm-env@"
+    "wayland-session-waitenv"
+    "wayland-wm-app-daemon"
+  ] (_: { restartIfChanged = false; });
 
   # getty is used for bypassing user login window compositor selection.
   # It's because this machine is used by a only single human user and the
