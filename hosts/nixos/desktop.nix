@@ -28,7 +28,7 @@ in
     systemd-boot = {
       enable = true;
 
-      configurationLimit = 10;
+      configurationLimit = 30;
 
       windows = {
         "windows" =
@@ -352,14 +352,18 @@ in
   };
 
   # switch-to-configuration stops changed user units; stopping these uwsm
-  # units ends the whole graphical session via wayland-session-shutdown.target
+  # units ends the whole graphical session via wayland-session-shutdown.target.
+  # Environment is forced empty so the drop-in doesn't override the session PATH.
   systemd.user.services = lib.genAttrs [
     "wayland-session-bindpid@"
     "wayland-wm@"
     "wayland-wm-env@"
     "wayland-session-waitenv"
     "wayland-wm-app-daemon"
-  ] (_: { restartIfChanged = false; });
+  ] (_: {
+    restartIfChanged = false;
+    environment = lib.mkForce { };
+  });
 
   # getty is used for bypassing user login window compositor selection.
   # It's because this machine is used by a only single human user and the
